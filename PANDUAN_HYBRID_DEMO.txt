@@ -1,0 +1,26 @@
+ROBOT HYBRID EMA + AI — DEMO MT5 WINDOWS
+Versi 6.00 | Prototipe MQL5, belum dikompilasi dan belum di-backtest
+
+MENGAPA VERSI BARU DIBUAT?
+Versi AI Adaptif berhenti entry saat pemeriksaan model gagal. Versi ini tetap mencoba model AI; jika validasi arah gagal dan setidaknya 8 sinyal validasi tersedia, ia menggunakan EMA 9/21 sebagai sinyal cadangan seperti Robot_Demo_M1. EMA cadangan BUKAN AI. Jika data model/harga kurang, EMA belum siap, atau tidak ada sinyal, EA menunggu. Tidak ada jaminan sinyal, order terbuka, kecepatan, profit, winrate 80–90%, atau bebas rugi. Model dan strategi belum divalidasi untuk Exness.
+
+CARA KERJA
+- Hanya akun demo IDR hedging atau Strategy Tester yang sesuai; akun real diblokir. Gunakan XAUUSDm chart M1.
+- Mode di chart: AI, EMA fallback, atau menunggu. Sumber dan arah sinyal ditulis di Experts. EMA buy ketika EMA cepat di atas EMA lambat dan meningkat, sell ketika di bawah dan menurun; nilai candle tertutup dipakai. Mode EMA fallback hanya berlaku jika model gagal ambang dengan cukup sinyal validasi, bukan saat data history/ATR hilang. Model yang lolos tetapi skornya netral juga dapat menunggu. Pergantian mode tidak membuktikan strategi lebih akurat.
+- Dua posisi dicoba berturut pada sinyal yang sama, dengan SL/TP broker berbasis ATR dan score saat model valid. EMA fallback tidak memakai score AI yang gagal untuk menentukan reward/risk. Order kedua hanya dicoba setelah pertama terkonfirmasi dan SL/TP terlihat. Salah satu bisa ditolak atau tetap terbuka sendiri. Periksa setiap posisi/SL/TP di Trade. Bukan SL/TP nominal Rp50rb/Rp200rb ataupun auto close Rp5rb.
+- Semua posisi terbuka pada simbol, termasuk posisi manual dan EA lain, menghalangi entry baru. Pending order tidak dihitung dan bisa aktif kemudian. Jangan jalankan beberapa EA di simbol akun yang sama. Lepas EA lama; menghapus EA tidak menutup posisi atau pending order.
+- Saat tidak ada posisi lagi, EA dapat memeriksa ulang sinyal yang sama setelah minimal 5 detik dari aksi terakhir. Score/sinyal baru dihitung tiap candle. Jeda dan eksekusi bergantung pada tick dan kondisi pasar. Batas 20 permintaan pasangan/sesi reset saat restart, bukan batas rugi harian.
+
+RISIKO DAN PENYEBAB TIDAK ENTRY
+- RiskPercent default 0.5% ekuitas per posisi; dua posisi kira-kira 1% ekuitas pada SL, sebelum biaya, perubahan kurs, slippage/gap. Ini bukan batas rugi yang dijamin. LimitCombinedLoss=false sesuai pilihan sebelumnya; batas Rp50.000 tidak aktif. Untuk batas nominal estimasi opsional, ubah LimitCombinedLoss=true dan MaxCombinedLossIDR=50000.
+- Meski EMA memberi sinyal, EA akan melewati entry bila lot sesuai risiko lebih kecil daripada lot minimum, spread terlalu besar, margin kurang, stop tidak valid, izin trading mati, broker menolak, atau ada posisi lain. Pesan risk size below broker minimum yang pernah terlihat berarti risiko pada 0.01 lot melampaui batas. Jangan menaikkan risiko hanya agar entry muncul.
+- SL/TP disampaikan kepada broker pada order, dan perlu diperiksa setelah fill. Hasil tidak pasti; biaya dan slippage dapat membuat loss lebih besar. Laptop dan MT5 perlu hidup serta terhubung untuk order baru.
+
+PEMASANGAN
+1. Akun demo Exness MT5 IDR hedging di Windows. Ekstrak ZIP.
+2. MT5 > File > Open Data Folder > MQL5 > Experts. Salin Robot_Hybrid_EMA_AI_Demo.mq5.
+3. Tekan F4 > buka file di MetaEditor > F7. Hanya lanjut bila 0 errors. Kirim foto tab Errors jika ada error; EX5 dibuat setelah compile berhasil.
+4. MT5 > Navigator > Expert Advisors > klik kanan > Refresh. Uji terlebih dulu di Strategy Tester Ctrl+R: robot baru, simbol XAUUSDm, M1, deposit IDR/hedging, periode historis cukup dan tick realistis. Periksa data/spread/komisi, drawdown, Journal, SL/TP dan mode. Hasil historis bukan jaminan masa depan.
+5. Hapus robot lama dari seluruh chart simbol yang sama. Pastikan posisi dan pending order yang sudah ada diperiksa karena tidak ditutup otomatis. Seret robot baru ke SATU chart XAUUSDm demo. Common: Allow Algo Trading. Pastikan tombol Algo Trading MT5 aktif (berlaku untuk EA lainnya juga).
+6. Tunggu candle baru; awalnya tidak langsung membuka posisi. Buka Experts: Signal source=EMA fallback menunjukkan EMA dipakai; Signal source=AI menunjukkan model lolos; AI gate rejected disertai reasons adalah pemeriksaan model, bukan jaminan order. Pesan lain menunjukkan filter atau kesalahan broker.
+7. Biarkan laptop menyala, MT5 terbuka dan internet tersambung. Mati/terputus berarti EA tidak menganalisis; posisi dan pending order tidak ditutup otomatis. SL/TP yang sudah diterima broker biasanya tetap ada, namun cek sendiri di MT5/broker. Jangan bagikan kata sandi/OTP.

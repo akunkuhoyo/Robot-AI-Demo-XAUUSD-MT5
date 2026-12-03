@@ -34,3 +34,12 @@ Demo IDR hedging. Nilai dapat dibagi dua posisi atau diterapkan per posisi; defa
 - [Panduan](PANDUAN_AI_ADAPTIF.txt)
 
 Demo IDR hedging: SL/TP adaptif memakai ATR dan skor model eksperimental, tanpa jaminan win rate. Batas nominal 50 ribu nonaktif secara default; risiko default 0,5% per posisi adalah perkiraan. Belum dikompilasi atau diuji di MT5/broker.
+
+
+## Versi 6.00: EMA fallback + AI demo
+
+- [Download ZIP Hybrid](Robot_Hybrid_EMA_AI_Demo_v600.zip)
+- [Kode sumber EA](Robot_Hybrid_EMA_AI_Demo.mq5)
+- [Panduan](PANDUAN_HYBRID_DEMO.txt)
+
+Demo IDR hedging. Jika model AI tidak lolos validasi dengan sampel cukup, EA dapat memakai sinyal EMA 9/21 sebagai fallback; EMA bukan AI. Tidak menjamin order, akurasi, profit atau win rate. Source belum dikompilasi atau diuji di MT5/broker.
