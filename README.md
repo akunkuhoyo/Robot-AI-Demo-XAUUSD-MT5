@@ -43,3 +43,12 @@ Demo IDR hedging: SL/TP adaptif memakai ATR dan skor model eksperimental, tanpa 
 - [Panduan](PANDUAN_HYBRID_DEMO.txt)
 
 Demo IDR hedging. Jika model AI tidak lolos validasi dengan sampel cukup, EA dapat memakai sinyal EMA 9/21 sebagai fallback; EMA bukan AI. Tidak menjamin order, akurasi, profit atau win rate. Source belum dikompilasi atau diuji di MT5/broker.
+
+
+## Varian uji 5.10: satu percobaan per candle
+
+- [Download ZIP varian uji](Robot_AI_Adaptif_OneBar_Demo_v510.zip)
+- [Kode EA](Robot_AI_Adaptif_OneBar_Demo.mq5)
+- [Panduan perbandingan](PANDUAN_UJI_ONE_BAR.txt)
+
+Eksperimen yang membatasi satu percobaan entry pasangan per candle untuk diuji terhadap v5.00. Bukan jaminan hasil lebih baik. Source belum dikompilasi atau diuji di MT5; demo IDR hedging saja.

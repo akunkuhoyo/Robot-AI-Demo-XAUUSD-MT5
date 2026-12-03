@@ -1,0 +1,20 @@
+EA AI ADAPTIF — VARIAN UJI SEKALI PER CANDLE
+Versi 5.10 | Akun demo MT5 IDR hedging | prototipe sumber .mq5
+
+APA YANG DIUBAH
+Pada Robot_AI_Adaptif_Demo 5.00, EA dapat memakai kembali skor candle yang sama setelah posisi tertutup dan jeda waktu selesai. Pada varian ini EA membatasi SATU PERCOBAAN pembukaan pasangan pada tiap candle sinyal. Dua posisi masih bisa dicoba dalam satu percobaan. Jika percobaan pertama ditolak atau dilewati karena risiko, EA menunggu candle berikutnya; jika hanya satu posisi terbuka, posisi itu tetap ada. Aturan direset saat EA dimulai ulang, sehingga bukan pengunci permanen lintas restart atau EA lain.
+
+BATASAN PENTING
+Pengulangan sinyal hanya hipotesis; laporan ringkas tidak membuktikan itu penyebab rugi. Pembatasan bisa memperbaiki, memperburuk, atau tidak mengubah hasil dan dapat mengurangi frekuensi trading. Win rate/profit tidak dijamin. Aturan AI, SL/TP adaptif, filter dan risiko sama dengan v5: model dinilai melalui arah candle, bukan win rate transaksi. Model gagal filter dapat menyebabkan tidak ada entry. EA demo IDR hedging saja. Default RiskPercent=0.5% per posisi, LimitCombinedLoss=false, jadi Rp50.000 bukan batas aktif. Dua posisi risiko perkiraan sekitar 1% ekuitas sebelum komisi, slippage/gap; kerugian aktual bisa lebih besar. SL/TP broker harus diperiksa setelah order. Tidak ada target Rp5.000 atau Rp200.000 tetap.
+
+STATUS
+Source ini belum dikompilasi MetaEditor, belum diuji di MT5 atau Exness, dan tidak ada bukti profitabilitas. File EX5 belum tersedia. Jangan gunakan akun real.
+
+PEMASANGAN DAN PERBANDINGAN
+1. Ekstrak ZIP di laptop Windows. MT5 > File > Open Data Folder > MQL5 > Experts; salin Robot_AI_Adaptif_OneBar_Demo.mq5.
+2. Tekan F4, buka file di MetaEditor, tekan F7. Lanjut jika 0 errors; jika ada error, kirim daftar error dan nomor baris. Kembali MT5 > Navigator > Expert Advisors > Refresh.
+3. Di Strategy Tester Ctrl+R pilih Robot_AI_Adaptif_Demo versi lama dan simpan hasil tes. Ulangi dengan Robot_AI_Adaptif_OneBar_Demo. Gunakan simbol XAUUSDm, M1, rentang tanggal sama, model Every tick based on real ticks jika tersedia, deposit 25 juta IDR, leverage dan eksekusi sama. Gunakan akun demo IDR hedging. Periksa Inputs konsisten. Bandingkan total trade, keuntungan bersih, profit factor, drawdown, dan biaya.
+4. Uji pula Robot_Demo_M1 pada pengaturan sama. Jangan memilih strategi hanya dari satu hari atau dari profit terbesar. Setelah periode perbandingan awal, uji pada periode berbeda yang tidak dipakai memilih pengaturan dan beberapa kondisi pasar. Pastikan data broker mencukupi. Hasil historis bukan jaminan masa depan.
+5. Jika ingin pengujian akun demo berjalan, lepas EA lama dari semua chart XAUUSDm, kemudian pasang EA baru pada satu chart. Menghapus EA tidak menutup posisi atau pending order. Periksa Trade; pending order bisa aktif kemudian.
+6. Nyalakan Algo Trading dan Allow Algo Trading untuk EA, dan tunggu candle baru. Periksa Experts dan Trade. EA tetap dapat melewati sinyal karena model, posisi terbuka, lot minimum, spread, margin, data atau aturan broker. Tombol Algo Trading global juga berdampak pada EA lain.
+7. Laptop menyala, MT5 terbuka dan internet terhubung untuk analisis serta order baru. Menutup MT5 tidak otomatis menutup posisi/pending order. SL/TP broker yang diterima biasanya tetap ada, cek langsung. Jangan kirim password atau OTP.
