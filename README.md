@@ -25,3 +25,12 @@ Eksperimen: model diuji pada arah candle tertutup di luar data latih. Angka ini 
 - [Panduan](PANDUAN_SLTP_IDR.txt)
 
 Demo IDR hedging. Nilai dapat dibagi dua posisi atau diterapkan per posisi; default dibagi dua. SL dan TP adalah estimasi harga, bukan jaminan kerugian maksimal atau profit bersih. Eksperimental dan belum dikompilasi atau diuji di MT5.
+
+
+## Versi 5.00: SL dan TP adaptif
+
+- [Download ZIP AI Adaptif](Robot_AI_Adaptif_Demo_v500.zip)
+- [Kode sumber EA](Robot_AI_Adaptif_Demo.mq5)
+- [Panduan](PANDUAN_AI_ADAPTIF.txt)
+
+Demo IDR hedging: SL/TP adaptif memakai ATR dan skor model eksperimental, tanpa jaminan win rate. Batas nominal 50 ribu nonaktif secara default; risiko default 0,5% per posisi adalah perkiraan. Belum dikompilasi atau diuji di MT5/broker.

@@ -1,0 +1,28 @@
+ROBOT AI ADAPTIF DEMO — MT5 WINDOWS
+Versi 5.00 | Prototipe .mq5, akun demo IDR hedging saja
+
+STATUS
+Source ini belum dikompilasi, belum diuji pada MetaEditor/MT5 atau Exness dan belum terbukti profitable. Tidak ada jaminan 80–90% win rate, profit, bebas rugi, kecepatan atau eksekusi sempurna. Ini bukan EX5 siap pakai sampai kompilasi sukses. Jangan gunakan di akun real.
+
+CARA KERJA AI DAN ENTRY
+- Regresi logistik sederhana dilatih kembali pada 200 candle selesai dan dicek pada 60 candle yang lebih baru. Default perlu 8 sinyal validasi dan 55% prediksi arah benar. Ini BUKAN win rate trading atau probabilitas profit; sampelnya kecil, tidak meliputi biaya, SL, TP atau kondisi pasar selanjutnya. Score model juga tidak terkalibrasi. Syarat ini bisa membuat EA lama tidak entry.
+- Saat sinyal sesuai dan tidak ada posisi apa pun di simbol, EA mencoba dua posisi berurutan; order kedua hanya dikirim setelah pertama terkonfirmasi dan posisi pertama memiliki SL/TP. Keduanya tidak dijamin terbuka, dan satu bisa tertinggal. Pending order tidak dihitung dan dapat aktif kemudian. Jangan gunakan beberapa robot pada simbol/akun sama.
+- Sesudah kedua posisi sudah tertutup dan jeda paling sedikit 5 detik sejak tindakan terakhir, EA bisa mencoba entry lagi bila syarat model/spread/margin sesuai. Jika sudah ada posisi simbol, EA menunggu. Tidak menjamin entry, kecepatan atau profit.
+
+SL DAN TP ADAPTIF
+- EA menghitung ATR pada candle selesai dan membandingkannya dengan rata-rata 20 ATR candle sebelumnya. Jarak SL didasarkan pada volatilitas dan syarat jarak broker; rasio jarak TP terhadap SL dipilih menggunakan kekuatan score model dengan rumus yang dibatasi. Ini aturan eksperimen yang belum dioptimalkan, bukan tingkat akurasi atau peluang keuntungan. SL/TP berbeda saat kondisi berubah dan TIDAK ditentukan acak.
+- Order mengirim SL dan TP broker, lalu Anda harus periksa di Trade. Jika SL/TP tidak terlihat atau order ditolak, kelola manual. Harga eksekusi bisa bergeser, akun bisa rugi lebih besar dari perhitungan karena spread, komisi, swap, slippage atau gap. SL tidak menjamin rugi maksimal dan TP tidak menjamin profit tepat.
+- Tidak ada lagi target tetap Rp5.000 atau TP tetap Rp200.000. Posisi ditutup di SL/TP broker, secara manual, atau oleh mekanisme broker lain. EA tidak memiliki trailing stop atau penutupan ketika laba nominal tercapai.
+
+RISIKO
+- RiskPercent default 0.5% EKUITAS PER POSISI. Dua posisi berisiko sekitar 1% ekuitas jika keduanya mencapai SL berdasarkan perkiraan sebelum biaya dan slippage. Nilai aktual bisa lebih besar. Default LimitCombinedLoss=false sehingga Rp50.000 bukan batas loss. Opsional: ubah LimitCombinedLoss=true untuk memakai MaxCombinedLossIDR=50000 sebagai batas estimasi gabungan bagi dua posisi; EA mengalokasikan 25000 per posisi. Ini tetap bukan batas rugi yang dijamin.
+- Jika lot hasil risk lebih kecil daripada minimum broker, EA melewatkan sinyal dan menulis nominal perkiraan loss lot minimum serta budget di Experts. Jangan menaikkan risiko hanya untuk memaksa entry. Jika satu posisi tidak selesai atau reject, posisi lain bisa tetap ada. MaxPairsPerSession=20 menghitung request pertama pasangan per sesi dan reset saat EA restart; bukan batas rugi harian.
+- EstimatedCostsIDR adalah cadangan biaya opsional per posisi, default 0; biaya aktual bisa berbeda. Perhitungan OrderCalcProfit merupakan estimasi dalam mata uang akun pada kondisi saat itu dan tidak mencakup semua biaya.
+
+PEMASANGAN
+1. Siapkan laptop Windows, internet, MT5 Exness dan akun DEMO IDR hedging. Ekstrak ZIP.
+2. MT5 > File > Open Data Folder > MQL5 > Experts; salin Robot_AI_Adaptif_Demo.mq5.
+3. Tekan F4, buka file di MetaEditor, tekan F7. Lanjut hanya jika 0 errors. Bila error, kirim foto tab Errors dengan nama file dan nomor baris. File EX5 ada setelah compile berhasil.
+4. Kembali ke MT5 > Navigator > Expert Advisors > Refresh. Uji Ctrl+R di Strategy Tester pada XAUUSDm M1, deposit IDR dan hedging serta data broker/tick realistis. Lihat Journal, jumlah order, SL/TP, komisi, drawdown, hasil termasuk periode yang tidak dipakai memilih parameter. Jangan menyimpulkan dari satu tes pendek. Tidak menjamin hasil masa depan.
+5. Lepaskan EA lama dari semua chart simbol XAUUSDm; menghapus EA tidak menutup posisi atau pending order. Pasang EA baru pada satu chart demo. Common > Allow Algo Trading dan aktifkan Algo Trading global (mempengaruhi EA lain). Pantau Experts/Trade dan periksa SL/TP setiap posisi.
+6. Laptop wajib menyala dan internet/MT5 aktif untuk menganalisis dan membuka order baru. Jika laptop mati, EA berhenti; posisi dan pending order tidak otomatis tertutup. SL/TP yang sudah diterima broker biasanya tetap tersimpan, cek pada broker. Android bisa memantau akun yang sama. Jangan bagikan password atau OTP.
