@@ -7,3 +7,12 @@
 - [Panduan pemasangan](PANDUAN_AI_DEMO_FIX.txt)
 
 Perbaikan menghapus pemakaian variabel `sell` di luar cakupan. Gunakan MetaEditor untuk kompilasi, Strategy Tester, kemudian akun demo. Model regresi logistik dilatih dari candle tanpa validasi profitabilitas. Target floating price P/L + swap tidak memperhitungkan komisi aktual dan tidak menjamin hasil penutupan.
+
+
+## Versi 3.00: validasi sinyal demo
+
+- [Download ZIP versi 3](Robot_AI_Validasi_Demo_v300.zip)
+- [Source EA](Robot_AI_Validasi_Demo.mq5)
+- [Panduan pengujian](PANDUAN_AI_VALIDASI.txt)
+
+Eksperimen: model diuji pada arah candle tertutup di luar data latih. Angka ini bukan win rate trading dan tidak menjamin 80–90% akurasi atau profit. Belum dikompilasi, diuji MT5, ataupun divalidasi dengan data broker. Demo IDR hedging saja.

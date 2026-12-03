@@ -1,0 +1,26 @@
+ROBOT AI VALIDASI DEMO — XAUUSD MT5 WINDOWS
+Versi 3.00 — prototipe, bukan EA siap pakai.
+
+STATUS DAN BATAS
+Kode MQL5 belum dikompilasi dengan MetaEditor, belum diuji pada MT5 atau Exness, dan belum dibuktikan menguntungkan. Tidak ada jaminan 80–90% entry benar, profit, tidak merah, atau kecepatan eksekusi tertentu. Jangan gunakan pada akun real. Kode memblokir trading di luar akun demo dan Strategy Tester, serta mensyaratkan mata uang akun IDR dan akun hedging.
+
+APA YANG BARU
+1. Model regresi logistik dilatih pada 200 candle tertutup yang lebih lama. Data 60 candle tertutup yang lebih baru dicadangkan untuk mengecek prediksi arah candle selanjutnya. Masing-masing sampel menggunakan ATR dari candle tersebut. Model dilatih kembali setiap candle baru.
+2. Filter default butuh sedikitnya 8 sinyal yang memenuhi MinProbability dan 55% prediksi arahnya benar pada data validasi. Jika tidak lolos, EA tidak mengirim order baru. Ini BUKAN win rate trading, bukan perkiraan profit, dan bukan bukti akurasi masa depan. Sampel kecil dapat menyesatkan; data validasi tidak mensimulasikan spread, biaya, SL, TP, atau risiko. Filter ini dapat membuat robot lama tidak entry. Jangan menaikkan atau menurunkan batas hanya untuk mencocokkan hasil tes masa lalu.
+3. Pemeriksaan spread, risiko perkiraan, posisi simbol, volume minimum, margin dan retcode sebelum/ketika order. Percobaan pasangan dihitung ketika order pertama benar-benar dikirim, bukan saat entry dilewati oleh filter spread atau volume. Maksimal 20 permintaan pasangan per sesi, direset saat EA dimulai ulang; ini bukan batas rugi harian.
+4. Dua posisi dicoba berurutan pada sinyal yang sama, hanya jika posisi pertama terkonfirmasi dan SL/TP terlihat. Kedua order tidak dijamin berhasil; satu posisi bisa tertinggal. Semua posisi pada simbol termasuk manual dan EA lain menghalangi entry baru. Pending order tidak dihitung dan bisa aktif kemudian. Jangan jalankan beberapa robot pada simbol/akun yang sama.
+
+TARGET 5000 IDR
+EA mengirim permintaan close per posisi miliknya saat floating profit + swap mencapai TargetFloatingIDR + EstimatedCostsIDR. Default masing-masing 5000 dan 0 IDR. Ambang tidak memasukkan komisi aktual, dan bukan profit bersih yang dijamin. Harga bergerak, slippage, komisi, gap, koneksi dan penolakan broker bisa membuat hasil kurang dari 5000 atau rugi. Periksa riwayat. Jika MT5/laptop offline, EA tidak bisa memantau threshold ini. Broker SL/TP masih perlu diverifikasi dalam Trade dan tidak menjamin harga eksekusi.
+
+RISIKO
+RiskPercent=0.5 per posisi adalah perkiraan saja; dua posisi berarti sekitar 1% ekuitas sebelum biaya, gap, dan slippage. EA melewati sinyal bila lot yang sesuai risiko lebih kecil daripada minimum broker. Menggunakan lot minimum paksa atau menaikkan risiko dapat meningkatkan kerugian. Score AI tidak terkalibrasi dan bukan persentase peluang profit.
+
+PEMASANGAN
+1. Siapkan MT5 Windows, akun demo Exness MT5 IDR/hedging, dan internet. Ekstrak ZIP.
+2. Pada MT5: File > Open Data Folder > MQL5 > Experts. Salin Robot_AI_Validasi_Demo.mq5.
+3. Tekan F4, buka file di MetaEditor, tekan F7. Lanjut hanya jika 0 errors. Jika error, kirim foto tab Errors beserta nama file dan nomor baris. Tidak ada file EX5 hingga kompilasi berhasil.
+4. Kembali ke MT5, Navigator > Expert Advisors > Refresh. Pada Strategy Tester (Ctrl+R), pilih robot baru, XAUUSDm, M1, IDR dan hedging. Gunakan data beberapa periode pasar serta tick riil jika tersedia; periksa kualitas data, spread, komisi, drawdown, jumlah trade, retcode, SL dan TP. Uji data terpisah dan akun demo setelahnya. Jangan menyimpulkan profitabilitas dari satu hasil tes singkat.
+5. Hapus robot lama dari chart dan periksa chart XAUUSDm lain. Menghapus EA tidak menutup posisi atau pending order. Pasang robot baru ke satu chart XAUUSDm demo; Common > Allow Algo Trading, lalu aktifkan tombol Algo Trading global yang juga memengaruhi EA lain.
+6. Buka Experts dan Trade. Chart menampilkan Direction gate dan jumlah sinyal validasi, bukan tingkat menang transaksi. Model gate dapat melewati entry. Jika risk size below broker minimum muncul, lihat informasi loss minimum lot dan risk di Experts. Jangan paksa lot atau tambah risiko untuk menghilangkan pesan.
+7. Laptop harus menyala, tidak sleep, internet dan MT5 aktif. Pemantauan Rp5000 berhenti saat koneksi/laptop mati; pending order dan posisi tidak otomatis tertutup. Jangan bagikan password, OTP atau data login.
