@@ -1,0 +1,26 @@
+ROBOT AI DEMO MT5 — SL / TP NOMINAL IDR
+Versi 4.00 | Prototipe sumber .mq5 | Demo IDR hedging saja
+
+STATUS PENTING
+Kode belum dikompilasi di MetaEditor, belum di-backtest MT5 dan belum diuji pada broker. Ini bukan aplikasi EX5 siap pakai sampai dikompilasi. Tidak ada jaminan profit, akurasi, harga eksekusi, kerugian maksimal, atau kedua posisi akan terbuka. Gunakan akun demo terlebih dahulu.
+
+PENGATURAN YANG DIMINTA
+MaxLossIDR=50000, MinProfitIDR=200000, BudgetScope=BUDGET_COMBINED_PAIR secara default. Robot mencoba dua posisi minimum lot, menghitung dan memasang SL/TP ke broker untuk masing-masing posisi menggunakan estimasi OrderCalcProfit di mata uang akun IDR.
+- BUDGET_COMBINED_PAIR: anggaran nominal dibagi dua: maksimum perkiraan loss harga Rp25.000 dan target profit harga minimal Rp100.000 per posisi. Jumlah estimasi dua posisi sekitar Rp50.000 dan Rp200.000 jika keduanya dieksekusi dan masing-masing menyentuh level terkait. Kedua posisi dapat selesai berbeda waktu atau dengan hasil berlawanan; target bukan penutupan agregat dan hasil total Rp200.000 tidak dijamin.
+- BUDGET_PER_POSITION: masing-masing posisi menggunakan maksimum Rp50.000 dan target Rp200.000. Dua posisi berarti sekitar Rp100.000 risiko dan Rp400.000 target berdasarkan perkiraan saat order, sebelum slippage dan biaya.
+- RiskPercent 0.5 tetap menjadi tambahan batas estimasi per posisi; EA menggunakan angka yang lebih kecil. Nilai EstimatedCostsIDR default 0; estimasi biaya opsional per posisi dapat mengurangi budget loss dan menaikkan target price profit, tetapi biaya aktual bisa berbeda.
+- Tidak ada lagi software target floating Rp5.000. Penutupan normal mengandalkan SL dan TP broker yang dikirim bersama order. Periksa setiap posisi di Trade apakah SL/TP benar-benar terpasang dan kelola manual jika tidak.
+- Nilai SL/TP dihitung dari kuotasi, lot minimum dan estimasi kurs konversi saat order. Fill pada harga berbeda, slippage, gap, komisi, swap, kurs berubah, eksekusi parsial atau broker menolak order dapat menyebabkan rugi melewati angka yang ditentukan atau profit di bawah target, termasuk rugi; batas dan hasil nominal tidak dijamin. Perhitungan nominal juga tidak menjamin target risiko gabungan pada setiap kemungkinan transaksi.
+- Jika spread, minimum stop distance, nilai per tick, ukuran lot minimum, atau margin membuat SL/TP tidak valid, EA melewati sinyal dan mencatat alasannya di Experts. SL yang lebih dekat dapat terkena lebih sering. Jangan mengubah angka hanya agar EA membuka order.
+
+STRATEGI AI
+Regresi logistik kecil dilatih ulang dari candle selesai dan divalidasi pada candle yang lebih baru. Ini eksperimen, belum divalidasi profitabilitas. Statistik arah bukan win rate trading, tidak menjamin 80–90%, dan biaya trading tidak masuk ke angka validasi. Filter validasi, spread atau sesi dapat menyebabkan tidak ada entry.
+
+INSTALASI
+1. Download dan ekstrak ZIP di laptop Windows. Buka MT5 akun demo Exness berdenominasi IDR, mode hedging.
+2. File > Open Data Folder > MQL5 > Experts, salin Robot_AI_SLTP_IDR_Demo.mq5.
+3. Tekan F4, buka file baru di MetaEditor, tekan F7. Lanjut hanya jika hasil 0 errors; bila error kirim foto Errors beserta nomor baris. Compile menghasilkan file EX5.
+4. Kembali MT5, Navigator > Expert Advisors > Refresh. Uji di Strategy Tester Ctrl+R untuk XAUUSDm M1, gunakan deposit IDR dan akun hedging serta data/tick broker. Bandingkan SL/TP dua posisi, loss/profit simulasi, biaya, drawdown dan Journal. Coba periode pasar beragam, lalu uji di demo. Hasil historis tidak menjamin hasil selanjutnya.
+5. Pastikan robot lama dilepaskan dari semua chart XAUUSDm sebelum memasang robot baru di satu chart. Menghapus EA tidak menutup posisi atau order tertunda. Pending order bisa aktif kemudian.
+6. Drag robot baru ke chart demo. Inputs: periksa BudgetScope, MaxLossIDR dan MinProfitIDR. Common > Allow Algo Trading, dan nyalakan Algo Trading global jika ingin berjalan. Tombol global memengaruhi EA lain. Pantau Experts dan Trade, periksa SL/TP setelah masing-masing order.
+7. Laptop harus menyala, MT5 terbuka dan internet terhubung untuk mengirim order baru. Ketika laptop mati, EA tidak menganalisis; SL/TP yang sudah diterima broker biasanya tetap tersimpan, namun cek langsung di MT5 dan ke broker. Posisi/order tertunda tidak otomatis ditutup.

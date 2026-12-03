@@ -16,3 +16,12 @@ Perbaikan menghapus pemakaian variabel `sell` di luar cakupan. Gunakan MetaEdito
 - [Panduan pengujian](PANDUAN_AI_VALIDASI.txt)
 
 Eksperimen: model diuji pada arah candle tertutup di luar data latih. Angka ini bukan win rate trading dan tidak menjamin 80–90% akurasi atau profit. Belum dikompilasi, diuji MT5, ataupun divalidasi dengan data broker. Demo IDR hedging saja.
+
+
+## Versi 4.00: target nominal demo
+
+- [Download ZIP SL 50 ribu TP 200 ribu](Robot_AI_SL50_TP200_Demo_v400.zip)
+- [Kode sumber EA](Robot_AI_SLTP_IDR_Demo.mq5)
+- [Panduan](PANDUAN_SLTP_IDR.txt)
+
+Demo IDR hedging. Nilai dapat dibagi dua posisi atau diterapkan per posisi; default dibagi dua. SL dan TP adalah estimasi harga, bukan jaminan kerugian maksimal atau profit bersih. Eksperimental dan belum dikompilasi atau diuji di MT5.
