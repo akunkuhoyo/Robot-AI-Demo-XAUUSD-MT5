@@ -1,0 +1,30 @@
+ROBOT AI DYNAMIC DEMO V12
+
+V12 adalah EA percobaan untuk akun DEMO, tidak menggunakan API OpenAI/ChatGPT, Claude atau Gemini. Strategi masih menggunakan model logistik lokal eksperimental/EMA fallback, filter tren M15 dan ATR. Strategi dan model ini belum terbukti menghasilkan profit yang konsisten. Tidak ada jaminan kemenangan, kecepatan atau profit.
+
+LOT DAN JUMLAH POSISI OTOMATIS
+- Input standar: BasePositions=2; BaseEquityIDR=10000000; EquityPerExtraPositionIDR=10000000; MaxPositions=10; EquityMarginPercent=100. Maksimum yang dapat dipilih untuk MaxPositions adalah 20.
+- Contoh pada konfigurasi standar: equity Rp10 juta hingga kurang Rp20 juta: kapasitas dua posisi; Rp20 juta hingga kurang Rp30 juta: tiga; Rp30 juta hingga kurang Rp40 juta: empat; maksimum 10. Nilai dasar dan interval dapat diubah di Inputs. Ini jumlah posisi maksimum, bukan jaminan bahwa semua posisi dibuka. Robot menghitung ulang setiap saat. Ketika kapasitas turun, posisi yang sudah terbuka tidak otomatis ditutup.
+- Ukuran lot dihitung sebelum setiap order menggunakan equity dan margin bebas saat itu serta margin, minimum, maksimum dan langkah lot broker. Anggaran per posisi adalah estimasi equity x EquityMarginPercent / 100 dibagi kapasitas posisi pada saat itu, dibatasi free margin saat ini. Ketika equity naik, total kapasitas atau lot bisa naik. Lot per posisi tidak selalu naik: saat jumlah slot naik pembaginya berubah, juga dipengaruhi harga, margin broker, posisi lain dan langkah lot.
+- EquityMarginPercent=100 menargetkan penggunaan margin sangat tinggi. Ini BUKAN jumlah risiko maksimum dan BUKAN jaminan semua posisi terisi. Biaya, spread, slippage, margin broker, pergerakan harga dan order lain bisa menyebabkan penolakan order, stop-out sebelum SL, atau kerugian lebih besar daripada estimasi SL. Tidak ada batas kerugian harian/nominal. Perubahan equity bisa terjadi sangat cepat; jangan memakai akun real.
+
+ENTRY DAN REENTRY
+- Robot melakukan pemeriksaan pada tick dengan sinyal M1 dari candle yang sudah ditutup, serta filter tren, spread, ketersediaan margin dan syarat broker. Ia mencoba mengisi posisi sampai kapasitas ketika sinyal memenuhi syarat, dan berhenti jika ada kegagalan atau SL/TP tidak terkonfirmasi.
+- Setelah posisi V12 terkena SL atau TP, robot mencoba kembali pada tick berikutnya jika syarat terpenuhi. Reentry tidak menunggu cooldown normal, tetapi dibatalkan setelah jendela 30 detik jika tidak memenuhi syarat. Penutupan manual atau posisi EA sebelumnya tidak memicu reentry. Posisi EA lain pada simbol yang sama dapat memblokir entry.
+- MaxEntriesPerDay=0 berarti tidak ada batas jumlah order per hari; tetap ada batas kapasitas posisi. Untuk batas harian isi nilai positif. Batas bersifat hitungan order request dalam memori dan reset saat restart/hari server.
+- Sinyal biasa diperbarui pada candle baru dan OneAttemptPerBar berlaku untuk batch biasa. Robot tidak dipaksa buka posisi saat sinyal nol atau broker menolak. Transaksi dan pemrosesan memerlukan waktu; tidak ada jaminan semua tick diproses.
+
+PASANG DAN TEST
+1. Ekstrak ZIP. Pada MT5 pilih File > Open Data Folder > MQL5 > Experts. Salin Robot_AI_Dynamic_Demo.mq5 ke sana.
+2. Tekan F4, buka file di MetaEditor dan tekan F7. Lihat Errors: harus 0 errors. Bila ada, kirim foto semua pesan error.
+3. Kembali ke MT5. Klik kanan Expert Advisors > Refresh. Tekan Ctrl+R.
+4. Pilih Robot_AI_Dynamic_Demo, XAUUSDm, M1, deposit IDR, 1:2000, dan Every tick based on real ticks. Atur Inputs jika deposit uji bukan Rp10 juta. Mulai Strategy Test.
+5. Bandingkan V11/V12 dengan rentang waktu, deposit, spread dan delay yang sama. Uji juga beberapa rentang berbeda yang belum dipakai memilih input. Periksa net profit, equity drawdown, margin, stop-out dan jumlah transaksi; jangan mengandalkan satu hasil tes.
+6. Untuk menjalankan di demo, gunakan akun demo Exness IDR hedging 1:2000. Pasang hanya V12 pada chart XAUUSDm M1, centang Allow Algo Trading, dan nyalakan Algo Trading. Posisi/order lama tidak ditutup otomatis dan tidak memicu reentry V12.
+
+LAPTOP TANPA VPS
+- Laptop, MT5 dan internet harus tetap aktif, dan akun demo harus tetap tersambung. Pasang charger, nonaktifkan sleep/hibernate ketika tersambung ke daya dan pastikan laptop tidak sleep ketika tutup ditutup. Layar boleh mati.
+- Windows 11: Settings > System > Power & battery > Screen, sleep, & hibernate timeouts. Windows 10: Settings > System > Power & sleep. Atur waktu tidur saat dicolok ke Never. Jika mati listrik, koneksi putus, MT5 ditutup atau Windows restart, EA tidak berjalan.
+- EA tidak dapat membuka order ketika pasar XAUUSD tutup atau broker menghentikan trading. Periksa jam aktual pada broker. SL/TP yang diterima broker umumnya tetap berada di server, tetapi tidak menjamin eksekusi harga atau batas rugi.
+
+Kode telah diperiksa dengan simulasi fungsi kapasitas, lot dan batch yang disederhanakan, tetapi belum dikompilasi MetaEditor maupun diuji dalam MT5 di lingkungan pembuat. Tes broker tetap diperlukan.
