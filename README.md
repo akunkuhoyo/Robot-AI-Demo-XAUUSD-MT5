@@ -52,3 +52,12 @@ Demo IDR hedging. Jika model AI tidak lolos validasi dengan sampel cukup, EA dap
 - [Panduan perbandingan](PANDUAN_UJI_ONE_BAR.txt)
 
 Eksperimen yang membatasi satu percobaan entry pasangan per candle untuk diuji terhadap v5.00. Bukan jaminan hasil lebih baik. Source belum dikompilasi atau diuji di MT5; demo IDR hedging saja.
+
+
+## Versi 7.00: demo fixed lot dan leverage akun
+
+- [Download ZIP 0.05 x 2 / 1:2000](Robot_AI_005_2000_Demo_v700.zip)
+- [Kode EA](Robot_AI_005_2000_Demo.mq5)
+- [Panduan dan risiko](PANDUAN_DEMO_005_2000.txt)
+
+Demo IDR hedging, lot 0.05 per posisi, tanpa batas rugi nominal. EA memeriksa leverage akun yang dilaporkan MT5 1:2000 tetapi tidak mengubahnya; margin efektif broker bisa berbeda. ML eksperimental dengan EMA fallback; tidak ada jaminan profit, akurasi, atau eksekusi. Belum dikompilasi dan diuji di MT5/broker.
