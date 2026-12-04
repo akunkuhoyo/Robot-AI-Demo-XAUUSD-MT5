@@ -70,3 +70,12 @@ Demo IDR hedging, lot 0.05 per posisi, tanpa batas rugi nominal. EA memeriksa le
 - [Panduan pengujian](PANDUAN_UJI_TREND.txt)
 
 Versi uji menambah konfirmasi EMA M15 dan satu percobaan pasangan per candle. Belum dikompilasi atau diuji, belum terbukti memperbaiki net profit. Demo IDR hedging; 0,05 lot per posisi, 1:2000 pada akun, tanpa batas loss nominal. Tidak ada jaminan profit, akurasi, atau batas kerugian.
+
+
+## Versi 9.00: varian demo reset harian
+
+- [Download ZIP reset harian](Robot_AI_Trend_Harian_Demo_v900.zip)
+- [Kode sumber EA](Robot_AI_Trend_Harian_Demo.mq5)
+- [Panduan perbandingan](PANDUAN_UJI_RESET_HARIAN.txt)
+
+Diuji dari dugaan batas percobaan V8 menahan entry hari berikutnya. Counter dapat reset berdasarkan tanggal server; bukan batas kerugian atau target profit. Belum dikompilasi atau backtest di MT5, tidak menjamin profit atau hasil harian. Hanya demo IDR hedging dengan 1:2000.
