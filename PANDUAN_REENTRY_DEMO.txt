@@ -1,0 +1,23 @@
+ROBOT AI REENTRY DEMO V10
+
+Tujuan: menguji kembali entry setelah SL atau TP posisi milik EA ini di akun demo MT5. Tidak ada jaminan profit, win rate, maupun kecepatan eksekusi. V10 mempertahankan sinyal eksperimental AI/EMA dan SL/TP adaptif ATR dari V9; ini bukan model yang terbukti menguntungkan.
+
+CARA PASANG
+1. Ekstrak ZIP. Buka MT5 Windows > File > Open Data Folder > MQL5 > Experts.
+2. Salin Robot_AI_Reentry_Demo.mq5 ke folder Experts.
+3. Buka MetaEditor (F4). Buka file tersebut dan tekan F7. Pastikan bagian Errors menunjukkan 0 errors. Kalau ada error, kirim screenshot seluruh pesan Errors.
+4. Kembali ke MT5, klik kanan Expert Advisors di Navigator > Refresh.
+5. Tekan Ctrl+R. Di Strategy Tester, pilih Robot_AI_Reentry_Demo, XAUUSDm, M1, Every tick based on real ticks, akun IDR dengan hedging, deposit yang ingin diuji, dan leverage 1:2000. Pilih rentang minimal beberapa bulan yang benar-benar tersedia, lalu Start. Set delay realistis untuk perbandingan.
+6. Bandingkan dengan V9 pada tanggal, data tick, deposit, spread, dan delay yang sama. Lihat net profit, profit factor, equity drawdown, total transaksi dan biaya, bukan profit saja. Uji juga rentang lain yang belum dipakai untuk memilih setelan.
+7. Untuk demo berjalan, login akun demo Exness IDR hedging 1:2000, buka chart XAUUSDm M1, pasang Robot_AI_Reentry_Demo, centang Allow Algo Trading di tab Common dan aktifkan Algo Trading di toolbar. Biarkan laptop/MT5 online dan aktif.
+
+CARA KERJA
+- Tetap 0,05 lot per posisi, maksimum dua posisi XAUUSDm secara keseluruhan, dengan SL/TP adaptif.
+- Saat SL/TP posisi yang dibuka EA ini terdeteksi, pada tick berikutnya EA memeriksa ulang sinyal terakhir yang sudah dihitung pada candle tertutup, filter tren, spread, ketersediaan posisi, margin, dan aturan broker. Jika satu posisi EA yang terlindungi dan searah masih ada, EA mencoba mengganti satu posisi; bila tidak ada posisi, EA mencoba membuka dua posisi. Tidak ada jeda 5 detik atau batas satu percobaan per candle untuk reentry ini.
+- Sinyal baru tetap dihitung saat candle baru; tidak ada jaminan entry pada setiap tick. Posisi manual/EA lain, posisi yang tidak searah atau tanpa SL/TP mencegah penambahan. Penutupan manual bukan pemicu. Bisa gagal karena broker, data, sinyal, margin atau spread; reentry yang tidak memenuhi syarat dalam 30 detik dibatalkan. Tidak ada retry otomatis setelah request gagal.
+- Maksimal 20 percobaan entry per hari server (termasuk satu posisi pengganti). Hitungan hanya dalam memori; restart/ubah input akan mereset. Setelah limit, tunggu hari server berikutnya. Reset bukan perlindungan kerugian harian.
+- Versi ini memiliki magic number baru. Posisi yang masih berasal dari V9 tidak akan memicu reentry V10 dan dapat menghalangi entry. Lepas EA lama dari chart sebelum menggunakan V10. Order/posisi lama tidak otomatis ditutup.
+- Gunakan tab Experts untuk memeriksa log 'SL/TP terdeteksi' dan 'Mencoba reentry'. Tab Trade menunjukkan posisi aktif serta SL/TP sesungguhnya.
+
+RISIKO
+Dua kali 0,05 lot berarti total 0,10 lot. Pada contoh log sebelumnya, estimasi kerugian sampai SL sekitar Rp370 ribu untuk setiap posisi, sebelum biaya dan slippage; rugi aktual bisa lebih besar. Jika stop beruntun, reentry cepat dapat memperbesar kerugian. EA ini tidak punya batas kerugian harian. Pengaturan leverage ada di akun/broker; EA hanya memeriksanya. EA ini belum dikompilasi atau diuji pada MetaEditor/MT5 oleh pembuat dalam lingkungan ini.
