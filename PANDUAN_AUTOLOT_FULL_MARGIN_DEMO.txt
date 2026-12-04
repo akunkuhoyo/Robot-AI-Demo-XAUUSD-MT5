@@ -1,0 +1,23 @@
+ROBOT AI AUTOLOT FULL MARGIN DEMO V11
+
+V11 untuk akun DEMO saja. Robot memakai dasar sinyal V10: model eksperimental atau EMA fallback, filter tren, SL/TP adaptif ATR, dan upaya reentry setelah SL/TP. Perubahan V11 adalah lot otomatis berdasarkan equity dan estimasi margin broker. Bukan jaminan profit, win rate, SL pasti, atau eksekusi cepat.
+
+AUTO LOT DAN FULL MARGIN
+- EquityMarginPercent bawaan 100. Ini membagi anggaran margin perkiraan sebesar 100% equity ke dua posisi: kira-kira 50% equity per posisi. Setiap order dievaluasi ulang menggunakan equity dan free margin saat itu, estimasi OrderCalcMargin, serta minimum, maksimum dan langkah lot broker.
+- Jika equity dan kondisi margin berubah, lot yang terhitung berubah. Lot tidak selalu bertambah saat equity bertambah: harga, syarat margin broker, free margin, posisi lain, volume maksimum dan langkah lot juga berpengaruh.
+- 100% adalah target margin perkiraan, bukan jaminan seluruh margin terpakai atau kedua order diterima. Harga, biaya, spread, margin bertingkat, posisi terbuka, order lain dan persyaratan broker dapat mengubah margin aktual. Order kedua bisa ditolak setelah order pertama terbuka. Periksa tab Trade dan Experts.
+- Maksimal tetap dua posisi pada simbol ini. SL/TP adaptif dihitung per order dan dikirim bersama order. Tidak ada batas kerugian nominal atau harian. SL tidak menjamin kerugian maksimal karena gap dan slippage; stop-out bisa terjadi sebelum SL.
+- Peringatan: full margin dan leverage tinggi dapat segera menghapus sebagian besar atau seluruh dana demo, terutama bila beberapa reentry beruntun. Perkiraan margin bukan perkiraan maksimum kerugian. Ganti EquityMarginPercent ke angka lebih kecil untuk menguji penggunaan margin yang lebih rendah; ini tetap bukan batas kerugian.
+- Reentry untuk posisi milik V11: setelah terdeteksi SL/TP, pada tick berikutnya EA mencoba mengisi posisi jika sinyal candle tertutup, tren, spread, volume dan syarat broker memungkinkan. Bila tidak bisa dalam 30 detik permintaan dibatalkan. Tidak ada jaminan entry pada setiap penutupan. Batas bawaan 20 percobaan per hari server, dihitung di memori dan reset saat restart.
+- Akun harus DEMO, IDR, hedging, 1:2000; broker dapat menerapkan margin aktual berbeda. Program hanya memeriksa leverage akun, tidak mengubahnya.
+
+CARA PASANG DAN UJI
+1. Ekstrak ZIP. MT5 > File > Open Data Folder > MQL5 > Experts. Salin Robot_AI_FullMargin_Demo.mq5 ke folder Experts.
+2. Tekan F4, buka file di MetaEditor dan tekan F7. Harus 0 errors. Bila ada kesalahan, simpan screenshot tab Errors yang lengkap.
+3. Kembali ke MT5, klik kanan Expert Advisors > Refresh. Tekan Ctrl+R untuk Strategy Tester.
+4. Pilih Robot_AI_FullMargin_Demo, XAUUSDm, M1, rentang tanggal, deposit IDR, leverage 1:2000, dan Every tick based on real ticks. Pastikan broker/akun mendukung hedging.
+5. Klik Inputs. EquityMarginPercent=100 adalah mode target full margin yang sangat berisiko. Pilih nilai kecil untuk pembanding; tekan Start. Perhatikan tab Journal pada Strategy Tester dan cari 'Auto-lot'.
+6. Bandingkan V10 dan V11 pada rentang data, deposit dan kondisi biaya yang sama. Uji beberapa rentang yang berbeda dan delay realistis. Periksa net profit, equity drawdown, stop-out, margin level, total trade serta biaya. Jangan menganggap satu tes untung sebagai jaminan profit.
+7. Untuk demo berjalan gunakan akun demo Exness IDR hedging 1:2000, chart XAUUSDm M1, pasang hanya robot V11, centang Allow Algo Trading, dan aktifkan Algo Trading. Laptop dan MT5 harus menyala dan terhubung. Lepas EA lama; posisi/order lama tidak otomatis ditutup dan tidak memicu reentry V11. Tab Trade menunjukkan posisi sebenarnya.
+
+Kode belum dikompilasi di MetaEditor atau diuji dalam MT5 di lingkungan pembuat. Pengujian algoritme sizing memakai simulasi margin sederhana; bukan simulasi broker atau jaminan hasil trading.
