@@ -61,3 +61,12 @@ Eksperimen yang membatasi satu percobaan entry pasangan per candle untuk diuji t
 - [Panduan dan risiko](PANDUAN_DEMO_005_2000.txt)
 
 Demo IDR hedging, lot 0.05 per posisi, tanpa batas rugi nominal. EA memeriksa leverage akun yang dilaporkan MT5 1:2000 tetapi tidak mengubahnya; margin efektif broker bisa berbeda. ML eksperimental dengan EMA fallback; tidak ada jaminan profit, akurasi, atau eksekusi. Belum dikompilasi dan diuji di MT5/broker.
+
+
+## Versi 8.00: varian demo uji filter tren
+
+- [Download ZIP Trend](Robot_AI_005_Trend_Demo_v800.zip)
+- [Kode sumber EA](Robot_AI_005_Trend_Demo.mq5)
+- [Panduan pengujian](PANDUAN_UJI_TREND.txt)
+
+Versi uji menambah konfirmasi EMA M15 dan satu percobaan pasangan per candle. Belum dikompilasi atau diuji, belum terbukti memperbaiki net profit. Demo IDR hedging; 0,05 lot per posisi, 1:2000 pada akun, tanpa batas loss nominal. Tidak ada jaminan profit, akurasi, atau batas kerugian.
